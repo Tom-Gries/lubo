@@ -1,4 +1,2 @@
-import { createApp } from './app.js';
-
-// Vercel erkennt diesen Hono-Export direkt. Der lokale Server steht in dev.ts.
-export default createApp();
+// Derselbe Anwendungsexport fuer den lokalen Server; Vercel verwendet app.ts.
+export { default } from './app.js';

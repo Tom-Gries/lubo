@@ -282,3 +282,6 @@ export function createApp(options: AppOptions = {}) {
   );
   return app;
 }
+
+// Vercel erkennt diese Datei als Hono-Einstieg und erwartet die fertige Anwendung.
+export default createApp();

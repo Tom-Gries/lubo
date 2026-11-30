@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
-import { createApp } from '../src/app.js';
+import app, { createApp } from '../src/app.js';
 import type { EncryptedMessage, MessageStore } from '../src/messages.js';
 import { FakeMessageStore } from './fake-store.js';
 
@@ -35,6 +35,12 @@ function packet(): EncryptedMessage {
 function setup(store: MessageStore = new FakeMessageStore()) {
   return createApp({ environment, store });
 }
+
+test('Der Vercel-Einstieg beantwortet HTTP-Anfragen', async () => {
+  const response = await app.request('/');
+  assert.equal(response.status, 404);
+  assert.equal((await response.json()).error.code, 'NOT_FOUND');
+});
 
 test('Beide Tokens bestimmen den Absender und lesen denselben privaten Verlauf', async () => {
   const app = setup();
