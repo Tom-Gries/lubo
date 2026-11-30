@@ -17,3 +17,6 @@ node_modules/
 dist/
 *.tsbuildinfo
 .vercel/
+
+# Eigenstaendige lokale HTML-Testseite
+/chat-test/

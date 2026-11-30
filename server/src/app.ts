@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
+import { cors } from 'hono/cors';
 import { secureHeaders } from 'hono/secure-headers';
 import { z } from 'zod';
 import {
@@ -69,6 +70,16 @@ export function createApp(options: AppOptions = {}) {
     context.header('Cache-Control', 'no-store');
     await next();
   });
+
+  app.use(
+    '/api/v1/messages',
+    cors({
+      origin: 'null',
+      allowMethods: ['GET', 'POST'],
+      allowHeaders: ['Authorization', 'Content-Type'],
+      maxAge: 600,
+    }),
+  );
 
   app.use('/api/v1/messages', async (context, next) => {
     if (!configuration.success || !store) {

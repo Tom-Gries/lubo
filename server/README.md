@@ -6,16 +6,6 @@ Einziger Anwendungseinstieg ist `src/app.ts`: Die Datei erstellt und exportiert 
 
 Produktionsadresse: [https://lubo-lake.vercel.app](https://lubo-lake.vercel.app).
 
-## Kleine Testseite
-
-Unter [https://lubo-lake.vercel.app/index.html](https://lubo-lake.vercel.app/index.html) liegt eine einfache HTML-Seite zum Senden und Abrufen. Die Dateien in `public/` werden von Vercel statisch ausgeliefert; die beiden Nachrichtenendpunkte bleiben unverändert.
-
-1. Den Wert von `PAPA_API_TOKEN` und einen gemeinsamen Nachrichtenschlüssel eingeben. Mit **Schlüssel erzeugen** lässt sich ein neuer Schlüssel anlegen; mit **Schlüssel kopieren** für den zweiten Tab übernehmen und separat aufbewahren.
-2. **Verbinden und laden** wählen, eine Nachricht schreiben und **Senden** drücken.
-3. Im zweiten Tab `DEVICE_API_TOKEN` und denselben Nachrichtenschlüssel verwenden. **Neue Nachrichten abrufen** lädt den jeweils neuen Verlauf.
-
-Die Seite verschlüsselt mit der Web-Crypto-API im Browser (AES-256-GCM, zufällige 12-Byte-Nonce, 16-Byte-Tag). Der Nachrichtenschlüssel wird nicht an die API gesendet. Token und Schlüssel werden nicht dauerhaft im Browser gespeichert und müssen nach einem Neuladen erneut eingegeben werden. Eine nicht entschlüsselbare Nachricht wird entsprechend gekennzeichnet. Bei einem unklaren Sendeergebnis wiederholt **Senden** dasselbe Paket mit derselben Kennung, solange Text und Zugang nicht verändert wurden.
-
 ## Lokal starten
 
 Voraussetzungen: Node.js 22 ab 22.16, pnpm 11.25 und eine MongoDB-Atlas-Datenbank oder ein lokales MongoDB-Replica-Set. Node.js 22 ist auch für Vercel und die automatischen Prüfungen festgelegt. Transaktionen benötigen ein Replica-Set; ein allein gestarteter MongoDB-Standalone-Server genügt nicht.
@@ -192,7 +182,9 @@ In Vercel gelten diese Einstellungen:
 | Output Directory | Standardwert, keinen eigenen Ordner eintragen. |
 | Development Command | Standardwert des Hono-Presets, keinen eigenen Befehl eintragen. |
 
-Die Werte für `DEVICE_API_TOKEN`, `PAPA_API_TOKEN` und `MONGODB_URI` werden dort als Umgebungsvariablen eingerichtet, `MONGODB_DB` ist optional mit Standard `lubo`. Nach Änderungen an den Variablen neu deployen. Die statische Testseite liegt unter `/index.html`; `/` und unbekannte API-Pfade liefern JSON mit Status `404`. Bei gültiger Konfiguration antworten die Nachrichtenendpunkte ohne API-Token mit `401`. Ein erfolgreicher Build allein bestätigt weder diese Antworten noch die Atlas-Verbindung.
+Die Werte für `DEVICE_API_TOKEN`, `PAPA_API_TOKEN` und `MONGODB_URI` werden dort als Umgebungsvariablen eingerichtet, `MONGODB_DB` ist optional mit Standard `lubo`. Nach Änderungen an den Variablen neu deployen. `/` und unbekannte API-Pfade liefern JSON mit Status `404`. Bei gültiger Konfiguration antworten die Nachrichtenendpunkte ohne API-Token mit `401`. Ein erfolgreicher Build allein bestätigt weder diese Antworten noch die Atlas-Verbindung.
+
+Die Nachrichtenendpunkte unterstützen Browseranfragen mit dem Origin `null`, wie er bei separat geöffneten lokalen HTML-Dateien vorkommt. Die CORS-Vorabfrage erlaubt `GET`, `POST` und die Header `Authorization` und `Content-Type`. Die eigentlichen Anfragen benötigen weiterhin einen gültigen API-Token; Cookies werden dafür nicht verwendet.
 
 GitHub Actions führt bei Serveränderungen eine frische Installation mit Lockfile sowie Formatprüfung, Tests und TypeScript-Prüfung aus. Anschließend startet der Workflow die echte lokale Vercel-Laufzeit unter Linux und prüft JSON-Fehler für unbekannte Routen und den Zugangsschutz beider Nachrichtenendpunkte. Dabei werden keine Datenbankzugriffe oder echten Zugangsdaten verwendet. Die Konfiguration liegt in `.github/workflows/server.yml` im Repository.
 

@@ -78,13 +78,6 @@ jobs:
           }
           assert.ok(ready, 'Vercel did not serve the expected JSON 404 within 120 seconds.');
 
-          const page = await fetch(`${baseUrl}/index.html`, { signal: AbortSignal.timeout(5000) });
-          assert.equal(page.status, 200);
-          assert.match(await page.text(), /Nachrichten testen/);
-          for (const asset of ['app.js', 'crypto.js', 'style.css']) {
-            assert.equal((await fetch(`${baseUrl}/${asset}`)).status, 200);
-          }
-
           for (const method of ['GET', 'POST']) {
             const response = await fetch(`${baseUrl}/api/v1/messages`, {
               method,

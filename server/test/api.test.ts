@@ -47,6 +47,47 @@ test('Der Vercel-Einstieg beantwortet HTTP-Anfragen', async () => {
   assert.equal((await response.json()).error.code, 'NOT_FOUND');
 });
 
+test('Separate lokale HTML-Dateien erhalten CORS-Header und brauchen weiterhin einen Token', async () => {
+  const app = setup();
+  const preflight = await app.request('/api/v1/messages', {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'null',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'authorization,content-type',
+    },
+  });
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), 'null');
+  assert.equal(preflight.headers.get('Access-Control-Allow-Credentials'), null);
+  assert.match(
+    preflight.headers.get('Access-Control-Allow-Headers') ?? '',
+    /Authorization/i,
+  );
+  assert.match(
+    preflight.headers.get('Access-Control-Allow-Methods') ?? '',
+    /POST/,
+  );
+
+  const denied = await app.request('/api/v1/messages', {
+    headers: { Origin: 'null' },
+  });
+  assert.equal(denied.status, 401);
+  assert.equal(denied.headers.get('Access-Control-Allow-Origin'), 'null');
+  const allowed = await app.request('/api/v1/messages', {
+    headers: { ...headers.luisa, Origin: 'null' },
+  });
+  assert.equal(allowed.status, 200);
+  const otherOrigin = await app.request('/api/v1/messages', {
+    headers: { Origin: 'https://unrelated.example' },
+  });
+  assert.notEqual(
+    otherOrigin.headers.get('Access-Control-Allow-Origin'),
+    'https://unrelated.example',
+  );
+  assert.notEqual(otherOrigin.headers.get('Access-Control-Allow-Origin'), '*');
+});
+
 test('Eine verschluesselte Nachricht bleibt nach Senden und Abrufen entschluesselbar', async () => {
   const app = setup();
   const text = 'Grüße, Luisa! Morgen früh gibt es Brötchen.';
