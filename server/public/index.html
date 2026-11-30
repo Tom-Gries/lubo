@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lubo · Nachrichten testen</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="brand">Lubo</span>
+        <h1>Ein kleiner Chat für euch.</h1>
+        <p>Nachrichten senden, abrufen und die Verbindung testen.</p>
+      </header>
+
+      <details class="card" open>
+        <summary>Zugang einrichten</summary>
+        <form id="connection">
+          <label for="token">API-Token</label>
+          <input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="PAPA_API_TOKEN oder DEVICE_API_TOKEN" />
+          <label for="key">Gemeinsamer Nachrichtenschlüssel</label>
+          <input id="key" type="password" autocomplete="off" spellcheck="false" required pattern="[a-fA-F0-9]{64}" minlength="64" maxlength="64" placeholder="64 Hexzeichen · bleibt im Browser" />
+          <div class="actions">
+            <button id="generate" type="button" class="secondary">Schlüssel erzeugen</button>
+            <button id="copy" type="button" class="secondary">Schlüssel kopieren</button>
+            <button type="submit">Verbinden und laden</button>
+          </div>
+          <p class="hint">Zum Testen von Papa und Luisa: zwei Tabs, unterschiedliche API-Tokens, derselbe Nachrichtenschlüssel. Bewahre den Schlüssel auf; nach dem Neuladen musst du ihn erneut eingeben.</p>
+        </form>
+      </details>
+
+      <section class="card chat" aria-label="Chatverlauf">
+        <div class="chat-heading">
+          <h2>Nachrichten</h2>
+          <button id="refresh" type="button" class="secondary" disabled>Neue Nachrichten abrufen</button>
+        </div>
+        <ol id="messages" aria-label="Nachrichten" aria-live="polite">
+          <li class="empty">Verbinde dich, um den Chat zu laden.</li>
+        </ol>
+        <form id="compose">
+          <label for="message" class="sr-only">Deine Nachricht</label>
+          <textarea id="message" rows="2" maxlength="4096" placeholder="Schreib eine Nachricht …" required disabled></textarea>
+          <button id="send" type="submit" disabled>Senden</button>
+        </form>
+      </section>
+
+      <p id="status" role="status" aria-live="polite">Noch nicht verbunden.</p>
+      <footer>Nachrichten werden vor dem Senden im Browser verschlüsselt.</footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+:root {
+  font:
+    16px / 1.5 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #182c35;
+  background: #f1f5f7;
+  accent-color: #007c72;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  width: min(100% - 32px, 760px);
+  margin: 44px auto;
+}
+header {
+  margin-bottom: 28px;
+}
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #007c72;
+  letter-spacing: -0.04em;
+}
+h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(1.65rem, 5vw, 2.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+header p,
+.hint,
+footer {
+  color: #526672;
+}
+header p {
+  margin: 0;
+}
+.card {
+  background: white;
+  border: 1px solid #d9e3e8;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#connection {
+  margin-top: 18px;
+}
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+input,
+textarea,
+button {
+  font: inherit;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #aebfc8;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+}
+textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+button {
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  background: #007c72;
+  color: #fff;
+  cursor: pointer;
+}
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #7ed4c8;
+  outline-offset: 3px;
+}
+button:hover {
+  background: #00675f;
+}
+button.secondary {
+  background: #f4f8f9;
+  color: #294852;
+  border-color: #d6e1e6;
+}
+button.secondary:hover {
+  background: #e8f0f3;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.hint {
+  font-size: 0.875rem;
+  margin: 14px 0 0;
+}
+.chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  min-height: 200px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.empty {
+  margin: auto;
+  color: #657985;
+  text-align: center;
+}
+.bubble {
+  align-self: flex-start;
+  max-width: 86%;
+  padding: 11px 14px;
+  border-radius: 12px 12px 12px 3px;
+  background: #edf2f5;
+  overflow-wrap: anywhere;
+}
+.bubble.papa {
+  align-self: flex-end;
+  background: #d9f1eb;
+  border-radius: 12px 12px 3px 12px;
+}
+.bubble p {
+  white-space: pre-wrap;
+  margin: 0;
+}
+.bubble small {
+  display: block;
+  margin-top: 5px;
+  color: #526672;
+  font-size: 0.8rem;
+}
+#compose {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  border-top: 1px solid #e4ebee;
+  padding-top: 18px;
+}
+#status {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+  color: #32645c;
+}
+#status.error {
+  color: #a32e35;
+}
+footer {
+  font-size: 0.875rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  main {
+    margin-top: 24px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .chat-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .chat-heading button {
+    width: 100%;
+  }
+}
