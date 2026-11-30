@@ -1,0 +1,90 @@
+name: API
+
+on:
+  push:
+    paths:
+      - 'server/**'
+      - '.github/workflows/server.yml'
+  pull_request:
+    paths:
+      - 'server/**'
+      - '.github/workflows/server.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: server/package.json
+          cache: true
+          cache_dependency_path: server/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Smoke-test Vercel runtime
+        env:
+          DEVICE_API_TOKEN: ci-only-luisa-token-with-at-least-32-characters
+          PAPA_API_TOKEN: ci-only-papa-token-with-at-least-32-characters
+          MONGODB_URI: mongodb://127.0.0.1:27017
+          MONGODB_DB: lubo_ci
+        run: |
+          log_file="$RUNNER_TEMP/lubo-vercel-smoke.log"
+          setsid pnpm exec vercel dev --local --listen 3107 >"$log_file" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            result=$?
+            trap - EXIT
+            kill -TERM -- "-$server_pid" 2>/dev/null || true
+            sleep 1
+            kill -KILL -- "-$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+            if [ "$result" -ne 0 ]; then cat "$log_file"; fi
+            exit "$result"
+          }
+          trap cleanup EXIT
+          LUBO_SMOKE_PID="$server_pid" node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { setTimeout as delay } from 'node:timers/promises';
+
+          const baseUrl = 'http://127.0.0.1:3107';
+          const deadline = Date.now() + 120_000;
+          let ready = false;
+          while (Date.now() < deadline) {
+            process.kill(Number(process.env.LUBO_SMOKE_PID), 0);
+            try {
+              const response = await fetch(baseUrl, { signal: AbortSignal.timeout(3000) });
+              const body = await response.text();
+              if (response.status === 404 &&
+                  response.headers.get('content-type')?.includes('application/json') &&
+                  JSON.parse(body).error?.code === 'NOT_FOUND') {
+                ready = true;
+                break;
+              }
+            } catch {}
+            await delay(1000);
+          }
+          assert.ok(ready, 'Vercel did not serve the expected JSON 404 within 120 seconds.');
+
+          for (const method of ['GET', 'POST']) {
+            const response = await fetch(`${baseUrl}/api/v1/messages`, {
+              method,
+              signal: AbortSignal.timeout(5000),
+            });
+            assert.equal(response.status, 401, `${method} must reject a missing API token.`);
+            assert.equal((await response.json()).error.code, 'UNAUTHORIZED');
+          }
+          console.info('Vercel runtime smoke test passed.');
+          NODE

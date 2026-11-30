@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import {
+  createCipheriv,
+  createDecipheriv,
+  randomBytes,
+  randomUUID,
+} from 'node:crypto';
 import { test } from 'node:test';
 import app, { createApp } from '../src/app.js';
 import type { EncryptedMessage, MessageStore } from '../src/messages.js';
@@ -40,6 +45,62 @@ test('Der Vercel-Einstieg beantwortet HTTP-Anfragen', async () => {
   const response = await app.request('/');
   assert.equal(response.status, 404);
   assert.equal((await response.json()).error.code, 'NOT_FOUND');
+});
+
+test('Eine verschluesselte Nachricht bleibt nach Senden und Abrufen entschluesselbar', async () => {
+  const app = setup();
+  const text = 'Grüße, Luisa! Morgen früh gibt es Brötchen.';
+  const key = randomBytes(32);
+  const nonce = randomBytes(12);
+  const clientMessageId = randomUUID();
+  const keyId = 'test-key-v1';
+  const cipher = createCipheriv('aes-256-gcm', key, nonce);
+  cipher.setAAD(Buffer.from(JSON.stringify({ clientMessageId, keyId })));
+  const encrypted: EncryptedMessage = {
+    encryptionVersion: 1,
+    clientMessageId,
+    keyId,
+    nonce: nonce.toString('base64'),
+    ciphertext: Buffer.concat([
+      cipher.update(text, 'utf8'),
+      cipher.final(),
+    ]).toString('base64'),
+    tag: cipher.getAuthTag().toString('base64'),
+  };
+  const sent = await app.request('/api/v1/messages', {
+    method: 'POST',
+    headers: headers.papa,
+    body: JSON.stringify(encrypted),
+  });
+  assert.equal(sent.status, 201);
+
+  const received = await app.request('/api/v1/messages?after=0', {
+    headers: headers.luisa,
+  });
+  assert.equal(received.status, 200);
+  const { messages } = await received.json();
+  const message = messages[0];
+  const decipher = createDecipheriv(
+    'aes-256-gcm',
+    key,
+    Buffer.from(message.nonce, 'base64'),
+  );
+  decipher.setAAD(
+    Buffer.from(
+      JSON.stringify({
+        clientMessageId: message.clientMessageId,
+        keyId: message.keyId,
+      }),
+    ),
+  );
+  decipher.setAuthTag(Buffer.from(message.tag, 'base64'));
+  assert.equal(
+    Buffer.concat([
+      decipher.update(Buffer.from(message.ciphertext, 'base64')),
+      decipher.final(),
+    ]).toString('utf8'),
+    text,
+  );
 });
 
 test('Beide Tokens bestimmen den Absender und lesen denselben privaten Verlauf', async () => {

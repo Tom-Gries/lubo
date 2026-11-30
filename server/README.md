@@ -2,14 +2,18 @@
 
 Der Server speichert verschlüsselte Nachrichten und liefert neue Nachrichten seit einem gespeicherten Cursor. Er verwendet Hono, TypeScript, Zod und den offiziellen MongoDB-Treiber. Luisa und Papa teilen sich genau einen privaten Chat; beide sehen den gemeinsamen Verlauf einschließlich ihrer eigenen Nachrichten.
 
+Einziger Anwendungseinstieg ist `src/app.ts`: Die Datei erstellt und exportiert die Hono-Anwendung direkt, wie von Vercel vorgesehen. Lokal und auf Vercel wird derselbe Einstieg verwendet. [Quelle: Hono auf Vercel](https://vercel.com/docs/frameworks/backend/hono#exporting-the-hono-application).
+
+Produktionsadresse: [https://lubo-lake.vercel.app](https://lubo-lake.vercel.app).
+
 ## Lokal starten
 
-Voraussetzungen: Node.js ab 22.16, pnpm 11.25 und eine MongoDB-Atlas-Datenbank oder ein lokales MongoDB-Replica-Set. Transaktionen benötigen ein Replica-Set; ein allein gestarteter MongoDB-Standalone-Server genügt nicht.
+Voraussetzungen: Node.js 22 ab 22.16, pnpm 11.25 und eine MongoDB-Atlas-Datenbank oder ein lokales MongoDB-Replica-Set. Node.js 22 ist auch für Vercel und die automatischen Prüfungen festgelegt. Transaktionen benötigen ein Replica-Set; ein allein gestarteter MongoDB-Standalone-Server genügt nicht.
 
 Die Befehle werden im Ordner `server` ausgeführt:
 
 ```powershell
-pnpm install
+pnpm install --frozen-lockfile
 Copy-Item .env.example .env
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
@@ -22,17 +26,20 @@ Führe den letzten Befehl zweimal aus und trage zwei unterschiedliche Werte in d
 | `PAPA_API_TOKEN` | Separaten geheimen API-Zugang für Papa festlegen. |
 | `MONGODB_URI` | Verbindung zur Atlas-Datenbank einschließlich Datenbankbenutzer. |
 | `MONGODB_DB` | Datenbankname; Standardwert `lubo`. |
-| `PORT` | Lokaler HTTP-Port; Standardwert `3000`. |
 
 Die Tokens müssen verschieden sein und jeweils 32 bis 256 Zeichen aus Buchstaben, Ziffern, `_` oder `-` enthalten. Echte `.env`-Dateien und Zugangsdaten gehören nicht ins Repository.
 
 In Atlas müssen ein Datenbankbenutzer mit den nötigen Lese-/Schreib- und Indexrechten sowie der Netzwerkzugang für den lokalen PC beziehungsweise den späteren Server eingerichtet sein. Der Benutzer benötigt keine Atlas-Verwaltungsrechte.
 
 ```powershell
-pnpm dev
+pnpm exec vercel dev --local
 ```
 
-Der Server lauscht lokal auf `http://localhost:3000` und ist über die LAN-Adresse des PCs auch im eigenen Netz erreichbar. Im Internet wird die API ausschließlich über HTTPS verwendet. Eine fehlende Konfiguration sperrt die Nachrichtenendpunkte mit `503`; der Server ersetzt MongoDB nicht durch einen flüchtigen Speicher.
+Die im Projekt festgelegte Vercel-CLI startet dieselbe Hono-Anwendung wie das Deployment unter `http://localhost:3000`, ohne Anmeldung und ohne ein weiteres Vercel-Projekt anzulegen. Die lokalen Variablen stehen in `.env`. Ein anderer Port lässt sich mit `pnpm exec vercel dev --local --listen 3001` wählen. [Quelle: Vercel lokal starten](https://vercel.com/docs/cli/dev#local).
+
+Unter Windows benötigt die Vercel-CLI beim Installieren ihrer Builder die Berechtigung, symbolische Verknüpfungen anzulegen. `EPERM ... symlink` an dieser Stelle verhindert den lokalen Start bereits vor dem Laden der Anwendung. Das betrifft die lokale Windows-Umgebung; die API benötigt keine Administratorrechte. Die Windows-Einstellungen für Entwickler sind bei [Microsoft](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode) beschrieben.
+
+Im Internet wird die API ausschließlich über HTTPS verwendet. Eine fehlende oder ungültige Konfiguration sperrt die Nachrichtenendpunkte mit `503 SERVER_NOT_CONFIGURED`; der Server ersetzt MongoDB nicht durch einen flüchtigen Speicher.
 
 ## Authentifizierung
 
@@ -155,16 +162,30 @@ Die API verwendet pro laufender Instanz einen wiederverwendeten Pool mit höchst
 ## Prüfen und bereitstellen
 
 ```powershell
-pnpm typecheck
 pnpm check
 pnpm test
 pnpm build
 ```
 
-Die HTTP-Tests verwenden einen ausdrücklich eingespritzten Testspeicher für Berechtigungen, Validierung, Cursor, Pagination und Wiederholungen. Er ist kein Ersatzspeicher der laufenden Anwendung. Für einen echten Atlas-Integrationslauf werden passende Zugangsdaten benötigt.
+Die HTTP-Tests prüfen den tatsächlichen Anwendungsexport sowie Berechtigungen, Validierung, Cursor, Pagination und Wiederholungen. Ein Test verschlüsselt einen Text mit AES-256-GCM, sendet und empfängt das Paket über die beiden Routen und entschlüsselt es wieder auf Clientseite. Dafür verwenden die Tests einen ausdrücklich eingespritzten Testspeicher. Er ist kein Ersatzspeicher der laufenden Anwendung. Für einen echten Atlas-Integrationslauf werden passende Zugangsdaten benötigt.
 
-`pnpm build` übersetzt den Server nach `dist/`; `pnpm start` startet diesen Stand. Für Vercel das Repository verbinden, `server` als **Root Directory** und **Hono** als Framework verwenden. Die vier Konfigurationswerte für Tokens und MongoDB werden dort als Umgebungsvariablen eingerichtet. Vercel erkennt `src/app.ts` als Einstieg; diese Datei exportiert die fertige Hono-Anwendung als Standardexport. Eine echte Atlas-Verbindung und ein Deployment werden durch das Anlegen dieser Dateien nicht automatisch eingerichtet. [Quelle: Hono auf Vercel](https://hono.dev/docs/getting-started/vercel).
+`pnpm build` prüft TypeScript vollständig, ohne einen zweiten Anwendungseinstieg oder einen separaten `dist`-Server zu erzeugen. Vercel übernimmt anschließend die Übersetzung und Paketierung für seine Laufzeit.
+
+In Vercel gelten diese Einstellungen:
+
+| Einstellung | Wert |
+| --- | --- |
+| Root Directory | `server` |
+| Framework Preset | `Hono` |
+| Install Command | `pnpm install --frozen-lockfile` |
+| Build Command | `pnpm build` |
+| Output Directory | Standardwert, keinen eigenen Ordner eintragen. |
+| Development Command | Standardwert des Hono-Presets, keinen eigenen Befehl eintragen. |
+
+Die Werte für `DEVICE_API_TOKEN`, `PAPA_API_TOKEN` und `MONGODB_URI` werden dort als Umgebungsvariablen eingerichtet, `MONGODB_DB` ist optional mit Standard `lubo`. Nach Änderungen an den Variablen neu deployen. Unter `/` gibt es keine Webseite; dort ist JSON mit Status `404` vorgesehen. Bei gültiger Konfiguration antworten die Nachrichtenendpunkte ohne API-Token mit `401`. Ein erfolgreicher Build allein bestätigt weder diese Antworten noch die Atlas-Verbindung.
+
+GitHub Actions führt bei Serveränderungen eine frische Installation mit Lockfile sowie Formatprüfung, Tests und TypeScript-Prüfung aus. Anschließend startet der Workflow die echte lokale Vercel-Laufzeit unter Linux und prüft JSON-Fehler für unbekannte Routen und den Zugangsschutz beider Nachrichtenendpunkte. Dabei werden keine Datenbankzugriffe oder echten Zugangsdaten verwendet. Die Konfiguration liegt in `.github/workflows/server.yml` im Repository.
 
 Vercel führt nach dem Projekt-Build einen eigenen TypeScript-Schritt aus. Bei TypeScript 7 liegt dessen temporäre Konfiguration außerhalb des Projekts. Deshalb verweist `typeRoots` in `tsconfig.json` ausdrücklich auf `./node_modules/@types`; so werden die installierten Node.js-Typen auch dort gefunden. `@types/node` bleibt eine Entwicklungsabhängigkeit. [Quelle: Vercel-TypeScript-Builder](https://github.com/vercel/vercel/blob/main/packages/node/src/typescript.ts).
 
-Die Zuständigkeiten im Code sind klein gehalten: `app.ts` enthält HTTP-Routen, Zugangskontrolle und den Vercel-Einstieg, `messages.ts` das Paketformat und den Speichervertrag, `mongodb.ts` die dauerhafte Speicherung. `index.ts` reicht dieselbe Anwendung an den lokalen Einstieg `dev.ts` weiter. Die Tests verwenden `createApp()` aus `app.ts` mit einem eigenen Testspeicher und prüfen zusätzlich den Standardexport. Diese Serverversion enthält ausschließlich Senden und Abrufen von Nachrichten.
+Die drei Anwendungsdateien haben klare Aufgaben: `app.ts` enthält den Anwendungseinstieg, HTTP-Routen und Zugangskontrolle; `messages.ts` definiert Paketformat und Speichervertrag; `mongodb.ts` übernimmt die dauerhafte Speicherung. `createApp()` erlaubt den Tests, einen eigenen Speicher einzusetzen. Diese Serverversion enthält ausschließlich Senden und Abrufen von Nachrichten.
