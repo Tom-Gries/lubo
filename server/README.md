@@ -8,7 +8,7 @@ Produktionsadresse: [https://lubo-lake.vercel.app](https://lubo-lake.vercel.app)
 
 ## Kleine Testseite
 
-Unter der Produktionsadresse liegt eine einfache HTML-Seite zum Senden und Abrufen. Die Dateien in `public/` werden von Vercel statisch ausgeliefert; die beiden Nachrichtenendpunkte bleiben unverändert.
+Unter [https://lubo-lake.vercel.app/index.html](https://lubo-lake.vercel.app/index.html) liegt eine einfache HTML-Seite zum Senden und Abrufen. Die Dateien in `public/` werden von Vercel statisch ausgeliefert; die beiden Nachrichtenendpunkte bleiben unverändert.
 
 1. Den Wert von `PAPA_API_TOKEN` und einen gemeinsamen Nachrichtenschlüssel eingeben. Mit **Schlüssel erzeugen** lässt sich ein neuer Schlüssel anlegen; mit **Schlüssel kopieren** für den zweiten Tab übernehmen und separat aufbewahren.
 2. **Verbinden und laden** wählen, eine Nachricht schreiben und **Senden** drücken.
@@ -192,7 +192,7 @@ In Vercel gelten diese Einstellungen:
 | Output Directory | Standardwert, keinen eigenen Ordner eintragen. |
 | Development Command | Standardwert des Hono-Presets, keinen eigenen Befehl eintragen. |
 
-Die Werte für `DEVICE_API_TOKEN`, `PAPA_API_TOKEN` und `MONGODB_URI` werden dort als Umgebungsvariablen eingerichtet, `MONGODB_DB` ist optional mit Standard `lubo`. Nach Änderungen an den Variablen neu deployen. Unter `/` liegt die statische Testseite; unbekannte API-Pfade liefern JSON mit Status `404`. Bei gültiger Konfiguration antworten die Nachrichtenendpunkte ohne API-Token mit `401`. Ein erfolgreicher Build allein bestätigt weder diese Antworten noch die Atlas-Verbindung.
+Die Werte für `DEVICE_API_TOKEN`, `PAPA_API_TOKEN` und `MONGODB_URI` werden dort als Umgebungsvariablen eingerichtet, `MONGODB_DB` ist optional mit Standard `lubo`. Nach Änderungen an den Variablen neu deployen. Die statische Testseite liegt unter `/index.html`; `/` und unbekannte API-Pfade liefern JSON mit Status `404`. Bei gültiger Konfiguration antworten die Nachrichtenendpunkte ohne API-Token mit `401`. Ein erfolgreicher Build allein bestätigt weder diese Antworten noch die Atlas-Verbindung.
 
 GitHub Actions führt bei Serveränderungen eine frische Installation mit Lockfile sowie Formatprüfung, Tests und TypeScript-Prüfung aus. Anschließend startet der Workflow die echte lokale Vercel-Laufzeit unter Linux und prüft JSON-Fehler für unbekannte Routen und den Zugangsschutz beider Nachrichtenendpunkte. Dabei werden keine Datenbankzugriffe oder echten Zugangsdaten verwendet. Die Konfiguration liegt in `.github/workflows/server.yml` im Repository.
 
