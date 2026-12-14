@@ -1,6 +1,12 @@
 # Lubo – aktueller Arbeitsschritt
 
-Stand: 13. Dezember 2026
+Stand: 14. Dezember 2026
+
+Aktueller Auftrag: LuBo-Oberfläche in Editor, Seitensteuerung und Renderer aufteilen und die vorhandenen Änderungen in getrennten Commits pushen. `src/main.cpp` koordiniert nur noch Start und Updates. `chat_editor::Editor` besitzt Text, Cursor und Bytegrenze; `lubo_ui` besitzt die Seiten und ihre Aktionen; `lubo_renderer` besitzt Display, Layout, Scrollposition und Refreshplanung. Die Seitensteuerung bestätigt Nachrichten und Pferdeframes erst nach erfolgreicher Displayrückmeldung. API-Cursor und Verschlüsselung bleiben im bisherigen API-Modul. Die 800 Testkarotten und die bestätigte Verkabelung bleiben erhalten.
+
+Abnahme: Firmware erfolgreich gebaut (78.984 Bytes statisches RAM, 1.134.025 Bytes Programm). Der vorhandene Testbefehl umfasst jetzt Editor- und echte Controllerprüfungen; alle neun Prüfgruppen einschließlich 15 Server-HTTP-Tests, Format- und TypeScript-Prüfung bestanden. WLAN-Hoststubs wurden an den bereits vorhandenen SCAN_DONE-Ereignisablauf angepasst. Zusätzliche Tastatur-FIFO-/ISR- und SWD-GPIO-Hostprüfungen bestanden. Es wurde keine Firmware hochgeladen und kein Gerät neu gestartet. Das Codebuch wird an die neue Dateiaufteilung angepasst.
+
+Vorheriger Pferdespiel-Arbeitsschritt:
 
 Aktueller Auftrag: F6 als vollständig offline nutzbares Pferdespiel mit Aufwachen, Idle, Fressen und Freuen. Leertaste füttert genau eine dauerhaft abgebuchte Karotte, gehaltene Tasten werden als Wiederholungen erkannt und füttern nicht erneut. Der Nutzer legt für die Testphase 800 Startkarotten fest; später soll bei Fertigstellung auf fünf umgestellt werden, jetzt noch nicht. Bestehende Vorräte werden bei Neustart nicht zurückgesetzt. Es gibt keinen Hunger, keine Krankheit und keinen Tod. F1–F5 bleiben zunächst leer; `horse_game::awardCarrots()` ist für spätere Lernspiel-Belohnungen vorbereitet.
 

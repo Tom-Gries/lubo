@@ -29,6 +29,12 @@ function Invoke-Native {
 
 Push-Location $projectRoot
 try {
+    Invoke-Check 'Texteingabe: Entwurf und Cursor' {
+        & (Join-Path $projectRoot 'tests/editor-host/run.ps1')
+    }
+    Invoke-Check 'Seitensteuerung und Display-Rueckmeldung' {
+        & (Join-Path $projectRoot 'tests/ui-controller-host/run.ps1')
+    }
     Invoke-Check 'KeebDeck-Tastatur' {
         & (Join-Path $projectRoot 'tests/chat_keyboard/run.ps1')
     }
