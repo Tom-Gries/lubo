@@ -2,7 +2,9 @@
 #define LV_CONF_H
 
 #define LV_COLOR_DEPTH 1
-#define LV_MEM_SIZE (64 * 1024U)
+// Allocate UI objects as needed instead of reserving 64 KiB of static DRAM.
+// The ESP32 also needs this memory for its Wi-Fi stack.
+#define LV_USE_STDLIB_MALLOC LV_STDLIB_CLIB
 #define LV_USE_OS LV_OS_NONE
 #define LV_USE_FLEX 1
 #define LV_USE_GRID 0

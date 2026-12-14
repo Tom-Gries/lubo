@@ -1,4 +1,7 @@
 #include "chat_ui.h"
+#include "chat_keyboard.h"
+#include "chat_wifi.h"
+#include "wifi_setup_ui.h"
 
 #include <Arduino.h>
 #include <GxEPD2_BW.h>
@@ -29,6 +32,8 @@ namespace
 
   alignas(4) uint8_t drawBuffer[kWidth * kHeight / 8 + 8];
   lv_obj_t *chat = nullptr;
+  lv_obj_t *chatInput = nullptr;
+  lv_obj_t *wifiStatus = nullptr;
   uint32_t refreshCount = 0;
   size_t nextMessage = 0;
 
@@ -49,12 +54,19 @@ namespace
   {
     if (lv_display_flush_is_last(display))
     {
+      uint32_t blackPixels = 0;
+      for (size_t i = 8; i < sizeof(drawBuffer); ++i)
+        blackPixels += 8 - __builtin_popcount(static_cast<unsigned>(pixels[i]));
+      Serial.printf("Display: Bild %lu, schwarze Pixel %lu, BUSY=%d\n",
+                    static_cast<unsigned long>(refreshCount + 1),
+                    static_cast<unsigned long>(blackPixels), digitalRead(33));
       epd.drawBitmap(0, 0, pixels + 8, kWidth, kHeight,
                      GxEPD_WHITE, GxEPD_BLACK);
 
       const bool partial = epd.epd2.hasPartialUpdate && refreshCount % 20 != 0;
       epd.display(partial);
       ++refreshCount;
+      Serial.println("Display: Uebertragung beendet.");
     }
     lv_display_flush_ready(display);
   }
@@ -63,6 +75,28 @@ namespace
   {
     const int32_t distance = key == LV_KEY_UP ? kScrollStep : -kScrollStep;
     lv_obj_scroll_by_bounded(chat, 0, distance, LV_ANIM_OFF);
+  }
+
+  void handleKey(const chat_keyboard::Event &event)
+  {
+    using chat_keyboard::Key;
+    if (wifi_setup_ui::handle(event)) return;
+    switch (event.key)
+    {
+      case Key::Escape: wifi_setup_ui::open(); break;
+      case Key::Up: scrollChat(LV_KEY_UP); break;
+      case Key::Down: scrollChat(LV_KEY_DOWN); break;
+      case Key::Left: lv_textarea_cursor_left(chatInput); break;
+      case Key::Right: lv_textarea_cursor_right(chatInput); break;
+      case Key::Backspace: lv_textarea_delete_char(chatInput); break;
+      case Key::Character:
+      {
+        const char text[] = {event.character, '\0'};
+        lv_textarea_add_text(chatInput, text);
+        break;
+      }
+      default: break;
+    }
   }
 
   struct Button
@@ -101,19 +135,28 @@ namespace
     uint32_t key;
     while (xQueueReceive(buttonQueue, &key, 0) == pdTRUE)
     {
-      scrollChat(key);
+      handleKey({key == LV_KEY_UP ? chat_keyboard::Key::Up : chat_keyboard::Key::Down, 0});
     }
   }
 
   void readSerial()
   {
+    using chat_keyboard::Key;
     static uint8_t escape = 0;
+    static uint32_t escapeAt = 0;
+    static bool carriageReturn = false;
+    if (escape && millis() - escapeAt > 50)
+    {
+      if (escape == 1) handleKey({Key::Escape, 0});
+      escape = 0;
+    }
     while (Serial.available())
     {
       const char value = static_cast<char>(Serial.read());
       if (value == '\x1b')
       {
         escape = 1;
+        escapeAt = millis();
       }
       else if (escape == 1)
       {
@@ -121,19 +164,25 @@ namespace
       }
       else if (escape == 2)
       {
-        if (value == 'A')
-          scrollChat(LV_KEY_UP);
-        if (value == 'B')
-          scrollChat(LV_KEY_DOWN);
+        if (value == 'A') handleKey({Key::Up, 0});
+        if (value == 'B') handleKey({Key::Down, 0});
+        if (value == 'C') handleKey({Key::Right, 0});
+        if (value == 'D') handleKey({Key::Left, 0});
         escape = 0;
       }
-      else if (value == 'u' || value == 'U')
+      else if (value == '\r' || value == '\n')
       {
-        scrollChat(LV_KEY_UP);
+        if (value == '\r' || !carriageReturn) handleKey({Key::Enter, 0});
+        carriageReturn = value == '\r';
       }
-      else if (value == 'd' || value == 'D')
+      else
       {
-        scrollChat(LV_KEY_DOWN);
+        carriageReturn = false;
+        if (value == '\b' || value == '\x7f') handleKey({Key::Backspace, 0});
+        else if (value == '\t') handleKey({Key::Tab, 0});
+        else if (!wifi_setup_ui::active() && (value == 'u' || value == 'U')) handleKey({Key::Up, 0});
+        else if (!wifi_setup_ui::active() && (value == 'd' || value == 'D')) handleKey({Key::Down, 0});
+        else if (value >= 32 && value <= 126) handleKey({Key::Character, value});
       }
     }
   }
@@ -197,6 +246,11 @@ namespace
     lv_obj_set_flex_flow(screen, LV_FLEX_FLOW_COLUMN);
     lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
 
+    wifiStatus = lv_label_create(screen);
+    lv_obj_set_size(wifiStatus, lv_pct(100), 20);
+    lv_label_set_long_mode(wifiStatus, LV_LABEL_LONG_MODE_DOTS);
+    lv_label_set_text(wifiStatus, "WLAN einrichten ...");
+
     // Scrollbarer Chatverlauf
     chat = lv_obj_create(screen);
     lv_obj_remove_style_all(chat);
@@ -211,7 +265,8 @@ namespace
     lv_obj_remove_flag(chat, LV_OBJ_FLAG_SCROLL_MOMENTUM);
 
     // Feststehendes Eingabefeld
-    lv_obj_t *input = lv_textarea_create(screen);
+    chatInput = lv_textarea_create(screen);
+    lv_obj_t *input = chatInput;
     lv_obj_remove_style_all(input);
     lv_textarea_set_one_line(input, true);
     lv_obj_set_size(input, lv_pct(100), 40);
@@ -224,6 +279,7 @@ namespace
     lv_obj_set_style_anim_duration(input, 0, LV_PART_CURSOR);
     lv_obj_set_scrollbar_mode(input, LV_SCROLLBAR_MODE_OFF);
     lv_textarea_set_text(input, "");
+    lv_textarea_set_max_length(input, 512);
     lv_textarea_set_placeholder_text(input, "Nachricht schreiben...");
 
     addMessage(nullptr);
@@ -234,6 +290,8 @@ namespace
 
 void chat_ui::begin()
 {
+  if (!chat_keyboard::begin())
+    Serial.println("Fehler: Tastatur-Aufgabe konnte nicht gestartet werden.");
   pinMode(kButtonUp, INPUT_PULLUP);
   pinMode(kButtonDown, INPUT_PULLUP);
 
@@ -250,7 +308,7 @@ void chat_ui::begin()
   }
 
   SPI.begin(18, -1, 23, 27);
-  epd.init(0, true, 2, false);
+  epd.init(115200, true, 2, false);
   epd.epd2.selectFastFullUpdate(false);
 
   lv_init();
@@ -262,13 +320,39 @@ void chat_ui::begin()
                          LV_DISPLAY_RENDER_MODE_FULL);
   lv_display_set_flush_cb(display, flushDisplay);
   createChat();
+  wifi_setup_ui::begin();
 
-  Serial.println("Scrollen: D32/D4, Pfeiltasten oder u/d.");
+  Serial.println("WLAN: Hoch/Runter, Enter, Passwort eingeben. Esc im Chat: WLAN wechseln.");
 }
 
 void chat_ui::update()
 {
+  wifi_setup_ui::update();
+  static int previousWifiState = -1;
+  const int wifiState = static_cast<int>(chat_wifi::state());
+  if (wifiState != previousWifiState)
+  {
+    lv_obj_t *panel = lv_obj_get_child(lv_screen_active(), -1);
+    lv_obj_update_layout(panel);
+    Serial.printf("WLAN: Zustand=%d, Netze=%u, Dialog=%d, Position=%ld/%ld, Groesse=%ldx%ld\n",
+                  wifiState, static_cast<unsigned>(chat_wifi::networkCount()), wifi_setup_ui::active(),
+                  static_cast<long>(lv_obj_get_x(panel)), static_cast<long>(lv_obj_get_y(panel)),
+                  static_cast<long>(lv_obj_get_width(panel)), static_cast<long>(lv_obj_get_height(panel)));
+    previousWifiState = wifiState;
+  }
+  chat_keyboard::Event event;
+  while (chat_keyboard::read(event)) handleKey(event);
   readButtons();
   readSerial();
+  static String previousStatus;
+  const String status = chat_wifi::state() == chat_wifi::State::Connected ?
+      (chat_wifi::message() == "Mit WLAN verbunden." ?
+          "WLAN: " + chat_wifi::ssid() + " | Esc: wechseln" :
+          "WLAN verbunden; Zugang nicht gespeichert") : "WLAN: nicht verbunden";
+  if (status != previousStatus)
+  {
+    lv_label_set_text(wifiStatus, status.c_str());
+    previousStatus = status;
+  }
   lv_timer_handler();
 }

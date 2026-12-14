@@ -1,0 +1,180 @@
+{
+  "width": 400,
+  "height": 300,
+  "bitmapBytes": 15000,
+  "framesPerClip": 4,
+  "frameDurationMs": 500,
+  "spriteSize": 250,
+  "baseline": 280,
+  "threshold": 160,
+  "encoding": "count-byte,value-byte; MSB-first; black=1",
+  "uniqueFrames": 13,
+  "compressedBytes": 102130,
+  "rawFrameBytes": 240000,
+  "sourceSha256": {
+    "horse-sprites-v1.png": "b9e07ee0be4aff318412ffe396418cde78802920d2df93c64dea4073895f61dc",
+    "pasture-v1.png": "b266fec79bc7f3f11893ee2e3ccb24e98082265a937d8baf871e3dabd7d13406"
+  },
+  "frames": [
+    {
+      "clip": "wake",
+      "index": 0,
+      "sourceCell": [
+        0,
+        0
+      ],
+      "rleBytes": 6718,
+      "sha256": "ddf30c51a180f40c09fd29755056d0311af27dd86d5c6354d1e680766d6be872"
+    },
+    {
+      "clip": "wake",
+      "index": 1,
+      "sourceCell": [
+        0,
+        1
+      ],
+      "rleBytes": 7016,
+      "sha256": "8e82fc3b0c0475a950e7e89898b9d6952402bf13657443a2ef936c0f9848fcbd"
+    },
+    {
+      "clip": "wake",
+      "index": 2,
+      "sourceCell": [
+        0,
+        2
+      ],
+      "rleBytes": 7370,
+      "sha256": "4b3c62a022a7007204505643213fb68b599436addda2ab7b48c30c43d04fda12"
+    },
+    {
+      "clip": "wake",
+      "index": 3,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "rleBytes": 8054,
+      "sha256": "9374a280b89adfccba48c199f74d2ce27b65457712d6e69eab52c3c6b9f15926"
+    },
+    {
+      "clip": "idle",
+      "index": 0,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "rleBytes": 8054,
+      "sha256": "9374a280b89adfccba48c199f74d2ce27b65457712d6e69eab52c3c6b9f15926"
+    },
+    {
+      "clip": "idle",
+      "index": 1,
+      "sourceCell": [
+        1,
+        1
+      ],
+      "rleBytes": 8052,
+      "sha256": "533d56e6cc28c9ef8a50150d58071f1f5d70c9d6000eab9c11dd34485cdf4c51"
+    },
+    {
+      "clip": "idle",
+      "index": 2,
+      "sourceCell": [
+        1,
+        2
+      ],
+      "rleBytes": 7854,
+      "sha256": "62d142b03bcdc9246cf23ad15b271ab293f635f9ea6712cc11b0c7be914b1e6b"
+    },
+    {
+      "clip": "idle",
+      "index": 3,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "rleBytes": 8054,
+      "sha256": "9374a280b89adfccba48c199f74d2ce27b65457712d6e69eab52c3c6b9f15926"
+    },
+    {
+      "clip": "eat",
+      "index": 0,
+      "sourceCell": [
+        2,
+        0
+      ],
+      "rleBytes": 8586,
+      "sha256": "e650bf34d5e28dd9d5d29bcebfc31833e4d7a6e5615ef2cde1f8fb777da481e8"
+    },
+    {
+      "clip": "eat",
+      "index": 1,
+      "sourceCell": [
+        2,
+        1
+      ],
+      "rleBytes": 8286,
+      "sha256": "a709b4745ac6ae8d9f0a665da058fc4c1198c995b176d23e92ddd20a84917755"
+    },
+    {
+      "clip": "eat",
+      "index": 2,
+      "sourceCell": [
+        2,
+        2
+      ],
+      "rleBytes": 8074,
+      "sha256": "7e2f4b45885423ca2fbf7d755662f6a299c030ae9db74dc8b67757a038f10c9a"
+    },
+    {
+      "clip": "eat",
+      "index": 3,
+      "sourceCell": [
+        2,
+        3
+      ],
+      "rleBytes": 7594,
+      "sha256": "5e17864e688c050ed12e2af073697330001c8234bf78f6f34833a6ba785cd93f"
+    },
+    {
+      "clip": "happy",
+      "index": 0,
+      "sourceCell": [
+        3,
+        0
+      ],
+      "rleBytes": 8232,
+      "sha256": "bbc55426bd5c978043f98d8a3849042a4e1f07b6a1bdd80eede8e1b9f4598582"
+    },
+    {
+      "clip": "happy",
+      "index": 1,
+      "sourceCell": [
+        3,
+        1
+      ],
+      "rleBytes": 8200,
+      "sha256": "b1a0723e22ae0085cbbadc96b894c60c2dabd21f061dfe48f991f0601bf4da22"
+    },
+    {
+      "clip": "happy",
+      "index": 2,
+      "sourceCell": [
+        3,
+        2
+      ],
+      "rleBytes": 8094,
+      "sha256": "f5c34a04ba4a3ba2383e3e5fabe780f23041af2d18a2792018907cd635d2ad04"
+    },
+    {
+      "clip": "happy",
+      "index": 3,
+      "sourceCell": [
+        1,
+        0
+      ],
+      "rleBytes": 8054,
+      "sha256": "9374a280b89adfccba48c199f74d2ce27b65457712d6e69eab52c3c6b9f15926"
+    }
+  ]
+}
