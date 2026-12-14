@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "artifact": "keebdeck_basic_i2c.bin",
+  "sha256": "2d3f436d78068ae7c5a1c8b3566297a86c9152dbd2aeb647ec9a61433e16e555",
+  "target": {
+    "mcu": "STM32F042G6U6",
+    "dev_id": "0x445",
+    "flash_size": 32768,
+    "ram_size": 6144,
+    "app_start": "0x08000000",
+    "app_limit": "0x08007800",
+    "matrix_rows": 6,
+    "matrix_cols": 12,
+    "protocol": "typix-keebdeck-i2c"
+  },
+  "image": {
+    "format": "raw binary from ELF, no DFU suffix",
+    "size": 23924,
+    "end_exclusive": "0x08005D74",
+    "initial_sp": "0x20000300",
+    "reset_vector": "0x08000191",
+    "hex": "keebdeck_basic_i2c.hex",
+    "hex_sha256": "e78dbe96335e7f1e5dfa4a2da837612fe74dac29eb7c1c2f611edbcbbfb9bfa4",
+    "elf": "keebdeck_basic_i2c.elf",
+    "elf_sha256": "49adf7da87ae657694965587af091573f1eb232fde810d68a7c51c483238813e"
+  },
+  "memory": {
+    "vectors": 192,
+    "text": 20648,
+    "rodata": 2544,
+    "arm_exidx": 8,
+    "data": 532,
+    "bss": 2196,
+    "main_stack": 768,
+    "process_stack": 1536,
+    "heap_reserved": 1108,
+    "ram_alignment_padding": 4
+  },
+  "build": {
+    "qmk_commit": "4e97ff875369fd8da2dc89d0795b827800ea8204",
+    "i2c_upstream_commit": "e7832754567bc008b9e117d728794d9f9f75278a",
+    "chibios_commit": "8bd61b804303f1614d574546c2dd735eeabb09f5",
+    "chibios_contrib_commit": "3ac181e4ca5cafddaf8b472baa1d09c2b24c77b6",
+    "printf_commit": "c2e3b4e10d281e7f0f694d3ecbd9f320977288cc",
+    "compiler": "Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24), GCC 13.3.1 20240614",
+    "compiler_archive_sha256": "e46fda043c0ce83582bc8db4b3ef85f77f4beb7333344c2f4193c17e1167a095",
+    "qmk_cli": "1.2.0",
+    "milc": "2.1.0",
+    "python": "3.11.7",
+    "make": "4.4.1",
+    "command": "make -j4 SKIP_GIT=yes EXTRALDFLAGS=-Wl,-Map=.build/keebdeck_basic_i2c_default.map,--cref keebdeck_basic_i2c:default",
+    "exit_code": 0,
+    "hardware_tested": false,
+    "source_overlay": [
+      {
+        "path": "config.h",
+        "sha256": "30634a533ed0b0f56350fd3ee7deb39ba17a1453e1850e8735f53d343fae9e0e"
+      },
+      {
+        "path": "i2c_slave_kbd.c",
+        "sha256": "9fb01682ec738c15010a4abacec334cf2c0e26ef37635908db9ddca4710c64f8"
+      },
+      {
+        "path": "i2c_slave_kbd.h",
+        "sha256": "b58d82becbc001a92d6eb1b748c136067db7e11e2dab2c7d769e258ad95ee5d7"
+      },
+      {
+        "path": "keebdeck_basic_i2c.c",
+        "sha256": "54280fd588df75481c693eb4e000130a30ccd99b025aeed98df1f71be0959ed5"
+      },
+      {
+        "path": "keyboard.json",
+        "sha256": "34629cf6f33ba6506bf5054e46d46c6442783fa58e17b84f3d175aadb835d1d0"
+      },
+      {
+        "path": "rules.mk",
+        "sha256": "948f822699541d00027b16872f3794c9a9f724b5d8bd74944dcbf249d584591c"
+      },
+      {
+        "path": "keymaps/default/keymap.c",
+        "sha256": "b09f256496b34ed57a346ede4b5319a5d3107adcc89bbf346497153b7979fe42"
+      }
+    ]
+  }
+}

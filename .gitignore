@@ -10,6 +10,8 @@
 !.env.example
 /data/settings.json
 /data/*.key
+/include/chat_api_local.h
+/data/chat-api.json
 
 # Node.js, pnpm und Vercel
 node_modules/
@@ -20,3 +22,17 @@ dist/
 
 # Eigenstaendige lokale HTML-Testseite
 /chat-test/
+
+# Native ESP-IDF build and downloaded components
+/build/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+/.tools/
+__pycache__/
+
+# Device backups and hardware logs stay local
+/backups/
+/program-runs/
+/keyboard/test-esp/.pio/
+/keyboard/test-esp/*.log

@@ -1,0 +1,28 @@
+{
+  "qmk": {
+    "repository": "https://github.com/solderparty/qmk_firmware.git",
+    "commit": "4e97ff875369fd8da2dc89d0795b827800ea8204",
+    "definition": "keyboards/solderparty/keebdeck_basic",
+    "required_submodules": {
+      "lib/chibios": "8bd61b804303f1614d574546c2dd735eeabb09f5",
+      "lib/chibios-contrib": "3ac181e4ca5cafddaf8b472baa1d09c2b24c77b6",
+      "lib/printf": "c2e3b4e10d281e7f0f694d3ecbd9f320977288cc"
+    }
+  },
+  "i2c_slave": {
+    "repository": "https://github.com/TypixNode/TypixDeck-keyboard-firmware.git",
+    "commit": "e7832754567bc008b9e117d728794d9f9f75278a",
+    "files": [
+      "i2c_slave_kbd.c",
+      "i2c_slave_kbd.h"
+    ],
+    "license": "GPL-2.0-or-later"
+  },
+  "local_definition": "keebdeck_basic_i2c",
+  "local_changes": [
+    "Keep original Basic 6x12 matrix, keymap and USB pin remap",
+    "Mirror matrix events using the existing I2C FIFO protocol",
+    "Disable PA13 interrupt output because Basic uses PA13 as matrix COL0",
+    "Keep matrix scanning active without a USB host using NO_USB_STARTUP_CHECK"
+  ]
+}
