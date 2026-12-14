@@ -1,0 +1,49 @@
+{
+  "chapter": "docs/code-handbuch/03-tastatur-wlan-pferd.md",
+  "hashNormalization": "CRLF -> LF",
+  "files": [
+    {
+      "path": "include/chat_keyboard.h",
+      "lines": 39,
+      "covered": 39,
+      "sha256": "817b9a74209c7b27868fb92dd958716349d97c97b2702e46d140cf21aeeda62a"
+    },
+    {
+      "path": "include/chat_wifi.h",
+      "lines": 27,
+      "covered": 27,
+      "sha256": "bf1be1b440c8a5b35c677f927eb5b9f83705876a299c56d787adcf810bc2cb37"
+    },
+    {
+      "path": "include/horse_game.h",
+      "lines": 49,
+      "covered": 49,
+      "sha256": "6fd8a67899a355ef6f8ab472becc0d8abde1c7930fc3f531e3556f258a5a4ba6"
+    },
+    {
+      "path": "include/horse_assets.h",
+      "lines": 18,
+      "covered": 18,
+      "sha256": "4a6fb834136dd3c30ca0bc8145fbf68e8bb9974cf68bd5af23dccbf16baba758"
+    },
+    {
+      "path": "src/chat_keyboard.cpp",
+      "lines": 261,
+      "covered": 261,
+      "sha256": "c6967dec9fea13adb4f062cd445374377e295825ae8a1720564cae32095099d1"
+    },
+    {
+      "path": "src/chat_wifi.cpp",
+      "lines": 398,
+      "covered": 398,
+      "sha256": "6ce3f7ae0a7306f0a4fecbce67befb0f5a14b27da829f8fec72fa0990aedda53"
+    },
+    {
+      "path": "src/horse_game.cpp",
+      "lines": 232,
+      "covered": 232,
+      "sha256": "d00296d2765cbe81064fd355f88ad02ce3cf89e4603c00ce645ce1001d92a4c5"
+    }
+  ],
+  "totalLines": 1024
+}

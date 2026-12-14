@@ -1,0 +1,49 @@
+{
+  "chapter": "docs/code-handbuch/07-tastatur-firmware.md",
+  "hashNormalization": "CRLF -> LF",
+  "files": [
+    {
+      "path": "keyboard/keebdeck_basic_i2c/i2c_slave_kbd.h",
+      "lines": 12,
+      "covered": 12,
+      "sha256": "b58d82becbc001a92d6eb1b748c136067db7e11e2dab2c7d769e258ad95ee5d7"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/i2c_slave_kbd.c",
+      "lines": 140,
+      "covered": 140,
+      "sha256": "9fb01682ec738c15010a4abacec334cf2c0e26ef37635908db9ddca4710c64f8"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/keebdeck_basic_i2c.c",
+      "lines": 25,
+      "covered": 25,
+      "sha256": "54280fd588df75481c693eb4e000130a30ccd99b025aeed98df1f71be0959ed5"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/keymaps/default/keymap.c",
+      "lines": 53,
+      "covered": 53,
+      "sha256": "b09f256496b34ed57a346ede4b5319a5d3107adcc89bbf346497153b7979fe42"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/config.h",
+      "lines": 5,
+      "covered": 5,
+      "sha256": "30634a533ed0b0f56350fd3ee7deb39ba17a1453e1850e8735f53d343fae9e0e"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/rules.mk",
+      "lines": 3,
+      "covered": 3,
+      "sha256": "948f822699541d00027b16872f3794c9a9f724b5d8bd74944dcbf249d584591c"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/keyboard.json",
+      "lines": 124,
+      "covered": 124,
+      "sha256": "34629cf6f33ba6506bf5054e46d46c6442783fa58e17b84f3d175aadb835d1d0"
+    }
+  ],
+  "totalLines": 362
+}

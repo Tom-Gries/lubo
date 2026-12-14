@@ -1,0 +1,296 @@
+{
+  "scope": "Aktiver projektseitiger Anwendungscode laut docs/code-handbuch/README.md",
+  "hashNormalization": "CRLF -> LF",
+  "files": [
+    {
+      "path": "platformio.ini",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 22,
+      "explained": 22,
+      "sha256": "b55016971ea012bdf55e1801ea2e1f701eb67e259b4301bdbddee30d93b50775"
+    },
+    {
+      "path": "src/main.cpp",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 24,
+      "explained": 24,
+      "sha256": "dbebb6565f439d247689eb2d1c0cce89bcaec154d52cda54aaad04fce20ec87d"
+    },
+    {
+      "path": "include/chat_editor.h",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 33,
+      "explained": 33,
+      "sha256": "6f97a1ccc10bce6d4f594e78ea7d0a8c74ece39483930ebfec467e5abc6fc81b"
+    },
+    {
+      "path": "src/chat_editor.cpp",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 57,
+      "explained": 57,
+      "sha256": "84f807b1009d4fe69ccdab70f4ac0f6b86513f54b6ef59c9460dda7efe86d7bd"
+    },
+    {
+      "path": "include/lubo_ui_state.h",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 25,
+      "explained": 25,
+      "sha256": "62f29c728edf6af3918c573f55786b7133bf1cb3e9ac60277c2dee8dac0b7743"
+    },
+    {
+      "path": "include/lubo_ui.h",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 11,
+      "explained": 11,
+      "sha256": "e0db9386c435bbe85a606141123d57aa7ce2a6ec7e1fdcc76f073a5f77cbb7a9"
+    },
+    {
+      "path": "src/lubo_ui.cpp",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 388,
+      "explained": 388,
+      "sha256": "f40f9cf553f4c87a30472fab41db2c74c17068ba5da0c729300f44ead99de19f"
+    },
+    {
+      "path": "include/lubo_renderer.h",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 31,
+      "explained": 31,
+      "sha256": "3d849855f96de01b110a743b8fd2834ffad0dbd5d915e883e78fdc5eef958a49"
+    },
+    {
+      "path": "src/lubo_renderer.cpp",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 524,
+      "explained": 524,
+      "sha256": "0c6b86e997f9cd870d2d1bfc80177994c9924ac6e30e6d1a10c9f1dd45b850c8"
+    },
+    {
+      "path": "include/lubo_activity.h",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 82,
+      "explained": 82,
+      "sha256": "61e69e77a62ad561a283af2d3dbf6f50a0c4ab5dba2f3d5317df1a1e0c5f1b9a"
+    },
+    {
+      "path": "include/chat_poll_schedule.h",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 51,
+      "explained": 51,
+      "sha256": "2be6b8dd4045399268c8390a17acfc63bceed536fcbe4e02759f969512eb2ad8"
+    },
+    {
+      "path": "include/lubo_display.h",
+      "chapter": "01-programm-und-anzeige.md",
+      "lines": 49,
+      "explained": 49,
+      "sha256": "dfd84b4da09db43d1a56f1a78765c88e9db611eff4a458d4a84c5d6c2b88b6ef"
+    },
+    {
+      "path": "src/chat_api.cpp",
+      "chapter": "02-api-client-und-krypto.md",
+      "lines": 771,
+      "explained": 771,
+      "sha256": "35f849d120b8eabc61a1db7ed76cd2aa8f0a88abf058f320d3896c32de00d4c8"
+    },
+    {
+      "path": "src/chat_crypto.cpp",
+      "chapter": "02-api-client-und-krypto.md",
+      "lines": 249,
+      "explained": 249,
+      "sha256": "d05d22b56079427b46d15f143fa6bde2c916c2d426a7940b8b325ebaa7e39fc1"
+    },
+    {
+      "path": "include/chat_api.h",
+      "chapter": "02-api-client-und-krypto.md",
+      "lines": 39,
+      "explained": 39,
+      "sha256": "e1f020e6a071c8fb80cb2b415ca5aa76801f8f798a3cf6ccd4159300170c080c"
+    },
+    {
+      "path": "include/chat_crypto.h",
+      "chapter": "02-api-client-und-krypto.md",
+      "lines": 12,
+      "explained": 12,
+      "sha256": "c3f3740fb36f848e4a5c5ef01861b8c4cf97891dc2bf6514a4c974d490eea43e"
+    },
+    {
+      "path": "include/chat_api_local.example.h",
+      "chapter": "02-api-client-und-krypto.md",
+      "lines": 7,
+      "explained": 7,
+      "sha256": "254426517d4392b44db961a4f7090782ef6b354eb7f8aa525b795217835c33b7"
+    },
+    {
+      "path": "include/chat_api_ca.h",
+      "chapter": "02-api-client-und-krypto.md",
+      "lines": 37,
+      "explained": 37,
+      "sha256": "24f2626f60a1df4b9fbc0b74c8529d9ecd37a908082f409b619b55b5d9f35f64"
+    },
+    {
+      "path": "include/chat_keyboard.h",
+      "chapter": "03-tastatur-wlan-pferd.md",
+      "lines": 39,
+      "explained": 39,
+      "sha256": "817b9a74209c7b27868fb92dd958716349d97c97b2702e46d140cf21aeeda62a"
+    },
+    {
+      "path": "include/chat_wifi.h",
+      "chapter": "03-tastatur-wlan-pferd.md",
+      "lines": 27,
+      "explained": 27,
+      "sha256": "bf1be1b440c8a5b35c677f927eb5b9f83705876a299c56d787adcf810bc2cb37"
+    },
+    {
+      "path": "include/horse_game.h",
+      "chapter": "03-tastatur-wlan-pferd.md",
+      "lines": 49,
+      "explained": 49,
+      "sha256": "6fd8a67899a355ef6f8ab472becc0d8abde1c7930fc3f531e3556f258a5a4ba6"
+    },
+    {
+      "path": "include/horse_assets.h",
+      "chapter": "03-tastatur-wlan-pferd.md",
+      "lines": 18,
+      "explained": 18,
+      "sha256": "4a6fb834136dd3c30ca0bc8145fbf68e8bb9974cf68bd5af23dccbf16baba758"
+    },
+    {
+      "path": "src/chat_keyboard.cpp",
+      "chapter": "03-tastatur-wlan-pferd.md",
+      "lines": 261,
+      "explained": 261,
+      "sha256": "c6967dec9fea13adb4f062cd445374377e295825ae8a1720564cae32095099d1"
+    },
+    {
+      "path": "src/chat_wifi.cpp",
+      "chapter": "03-tastatur-wlan-pferd.md",
+      "lines": 398,
+      "explained": 398,
+      "sha256": "6ce3f7ae0a7306f0a4fecbce67befb0f5a14b27da829f8fec72fa0990aedda53"
+    },
+    {
+      "path": "src/horse_game.cpp",
+      "chapter": "03-tastatur-wlan-pferd.md",
+      "lines": 232,
+      "explained": 232,
+      "sha256": "d00296d2765cbe81064fd355f88ad02ce3cf89e4603c00ce645ce1001d92a4c5"
+    },
+    {
+      "path": "server/src/app.ts",
+      "chapter": "04-server-und-konfiguration.md",
+      "lines": 298,
+      "explained": 298,
+      "sha256": "bd6b9162a4af146f1a14dd0d67f1ad01b9a70ac7f97a63b4cb879a99e60d2e2f"
+    },
+    {
+      "path": "server/src/messages.ts",
+      "chapter": "04-server-und-konfiguration.md",
+      "lines": 82,
+      "explained": 82,
+      "sha256": "de42e9900a013b69867d4b65567cd221113b3a838b4a36a291984203264ac396"
+    },
+    {
+      "path": "server/src/mongodb.ts",
+      "chapter": "04-server-und-konfiguration.md",
+      "lines": 187,
+      "explained": 187,
+      "sha256": "fdb14e36c8016f778e6daa2c2e305452e9734e9ede891e3c28148d262d311c31"
+    },
+    {
+      "path": "server/package.json",
+      "chapter": "04-server-und-konfiguration.md",
+      "lines": 28,
+      "explained": 28,
+      "sha256": "1bf3e2573142d2bdaf138eea20dde4263fa277c8f4cebd2ee86f6394c6d23d8d"
+    },
+    {
+      "path": "server/tsconfig.json",
+      "chapter": "04-server-und-konfiguration.md",
+      "lines": 16,
+      "explained": 16,
+      "sha256": "6c7f3a9a1f87d8ff14417e1fa6b1486f3b5f7a2a7018c1291996075725acc9ea"
+    },
+    {
+      "path": "scripts/configure-chat-api.py",
+      "chapter": "04-server-und-konfiguration.md",
+      "lines": 161,
+      "explained": 161,
+      "sha256": "e4a8387b897bbd2a2cd48dea63187a6914932cb26d3a40da8fdb9e06cd554b9f"
+    },
+    {
+      "path": "src/horse_assets.cpp",
+      "chapter": "05-grafikdaten-und-decoder.md",
+      "lines": 4354,
+      "explained": 4354,
+      "sha256": "d035f5caeb4e1597de426a3ed0eef55fc8a692e99c42aea07d89ac48ecfa2079"
+    },
+    {
+      "path": "include/rest_image.h",
+      "chapter": "05-grafikdaten-und-decoder.md",
+      "lines": 356,
+      "explained": 356,
+      "sha256": "419a19f1bd98b37a08cb102f5b5efe6ea5fe512b55948e16ae100fe1992dbc70"
+    },
+    {
+      "path": "chat-test/index.html",
+      "chapter": "06-papas-browser-client.md",
+      "lines": 678,
+      "explained": 678,
+      "sha256": "e59b70f5a6353a2c1c3d63795c896ae2c2f96ffbc5bd5cd7c07dd88c0a19342d"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/i2c_slave_kbd.h",
+      "chapter": "07-tastatur-firmware.md",
+      "lines": 12,
+      "explained": 12,
+      "sha256": "b58d82becbc001a92d6eb1b748c136067db7e11e2dab2c7d769e258ad95ee5d7"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/i2c_slave_kbd.c",
+      "chapter": "07-tastatur-firmware.md",
+      "lines": 140,
+      "explained": 140,
+      "sha256": "9fb01682ec738c15010a4abacec334cf2c0e26ef37635908db9ddca4710c64f8"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/keebdeck_basic_i2c.c",
+      "chapter": "07-tastatur-firmware.md",
+      "lines": 25,
+      "explained": 25,
+      "sha256": "54280fd588df75481c693eb4e000130a30ccd99b025aeed98df1f71be0959ed5"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/keymaps/default/keymap.c",
+      "chapter": "07-tastatur-firmware.md",
+      "lines": 53,
+      "explained": 53,
+      "sha256": "b09f256496b34ed57a346ede4b5319a5d3107adcc89bbf346497153b7979fe42"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/config.h",
+      "chapter": "07-tastatur-firmware.md",
+      "lines": 5,
+      "explained": 5,
+      "sha256": "30634a533ed0b0f56350fd3ee7deb39ba17a1453e1850e8735f53d343fae9e0e"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/rules.mk",
+      "chapter": "07-tastatur-firmware.md",
+      "lines": 3,
+      "explained": 3,
+      "sha256": "948f822699541d00027b16872f3794c9a9f724b5d8bd74944dcbf249d584591c"
+    },
+    {
+      "path": "keyboard/keebdeck_basic_i2c/keyboard.json",
+      "chapter": "07-tastatur-firmware.md",
+      "lines": 124,
+      "explained": 124,
+      "sha256": "34629cf6f33ba6506bf5054e46d46c6442783fa58e17b84f3d175aadb835d1d0"
+    }
+  ],
+  "totalLines": 9958,
+  "fileCount": 41,
+  "localLinksChecked": 235
+}
