@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.ttf binary
+# Release manifests verify exact Intel HEX bytes, including line endings.
+keyboard/artifacts/*.hex -text
